@@ -40,7 +40,7 @@ const reportWebVitals = (metric: PerformanceMetric) => {
   }
   
   // Send to analytics in production
-  // Example: send to Google Analytics, Vercel Analytics, etc.
+  // Example: send to Google Analytics, Netlify Analytics, etc.
   if (window.gtag) {
     window.gtag('event', metric.name, {
       value: Math.round(metric.value),

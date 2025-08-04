@@ -52,7 +52,7 @@ export async function GET() {
       tablesTable: { success: false, error: null, latency: 0, count: 0 } as TableDiagnostic,
       orderItemsTable: { success: false, error: null, latency: 0, count: 0 } as TableDiagnostic,
       environment: {
-        nextVersion: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA || 'unknown',
+        deploymentId: process.env.NETLIFY_DEPLOY_ID || process.env.NEXT_PUBLIC_APP_VERSION || 'unknown',
         nodeEnv: process.env.NODE_ENV || 'unknown'
       }
     };

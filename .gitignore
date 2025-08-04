@@ -11,8 +11,8 @@ out/
 build/
 dist/
 
-# Vercel
-.vercel
+# Netlify
+.netlify
 
 # Debug
 npm-debug.log*

@@ -25,7 +25,7 @@ interface FirebaseServiceAccount {
 
 /**
  * Helper to format a private key string to ensure it's in proper PEM format
- * This handles various ways Vercel might mangle the private key
+ * This handles various ways deployment platforms might mangle the private key
  */
 function formatPrivateKey(key: string): string {
   if (!key) return '';
@@ -42,13 +42,13 @@ function formatPrivateKey(key: string): string {
   });
 
   try {
-    // First, remove quotes if present (common with Vercel)
+    // First, remove quotes if present (common with deployment platforms)
     let cleanKey = key;
     if (cleanKey.startsWith('"') && cleanKey.endsWith('"')) {
       cleanKey = cleanKey.slice(1, -1);
     }
     
-    // Check if Vercel double-escaped the newlines (\\\\n instead of \\n)
+    // Check if platform double-escaped the newlines (\\\\n instead of \\n)
     if (cleanKey.includes('\\\\n')) {
       cleanKey = cleanKey.replace(/\\\\n/g, '\n');
     }
@@ -58,7 +58,7 @@ function formatPrivateKey(key: string): string {
       cleanKey = cleanKey.replace(/\\n/g, '\n');
     }
     
-    // Special handling for Vercel - sometimes it adds extra escapes or mangles the format
+    // Special handling for deployment platforms - sometimes they add extra escapes or mangle the format
     if (!cleanKey.includes('-----BEGIN PRIVATE KEY-----')) {
       // Try to handle a key without proper PEM headers
       const keyBody = cleanKey.replace(/[\r\n-]/g, '').trim();
@@ -161,7 +161,7 @@ export function initializeFirebaseAdmin(): admin.app.App | null {
       }
     }
 
-    // Try different initialization approaches to handle various Vercel environment quirks
+    // Try different initialization approaches to handle various deployment environment quirks
     try {
       // Create service account from env vars
       const serviceAccount: ServiceAccount = {
@@ -181,7 +181,7 @@ export function initializeFirebaseAdmin(): admin.app.App | null {
     } catch (certError) {
       console.error('[FIREBASE ADMIN] Certificate initialization failed, trying alternative method:', certError);
       
-      // Fall back to a more direct approach for Vercel
+      // Fall back to a more direct approach for deployment platforms
       if (process.env.NODE_ENV === 'production') {
         try {
           // Try direct JSON initialization with proper type
