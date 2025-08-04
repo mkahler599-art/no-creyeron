@@ -93,7 +93,8 @@
       "Bash(gh repo view:*)",
       "Bash(git remote:*)",
       "Bash(git init:*)",
-      "Bash(git branch:*)"
+      "Bash(git branch:*)",
+      "Bash(git rebase:*)"
     ],
     "deny": []
   },

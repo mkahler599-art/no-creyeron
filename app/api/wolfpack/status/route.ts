@@ -3,6 +3,9 @@ import { NextResponse } from "next/server";
 import { createServerClient } from '@/lib/supabase/server';
 import { getDatabaseUserId } from "@/lib/utils/user-mapping";
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const supabase = await createServerClient();

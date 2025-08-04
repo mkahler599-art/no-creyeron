@@ -2,6 +2,9 @@ import { createServerClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
 import { type NextRequest } from 'next/server';
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
 interface MenuItem {
   category_id: string;
   category_name: string;
